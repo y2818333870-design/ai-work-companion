@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * AI工作伴侣 - 方案B 三区分离布局 全局样式
+ * 依据 plan-b-dev-doc.html 第7章 UI 设计规范
+ */
+
+@layer base {
+  :root {
+    /* ===== 背景色层级 ===== */
+    --bg: #fafbfc;          /* 主背景（窗口/右侧） */
+    --bg2: #f0f2f5;         /* 次级背景（左侧面板/表头/AI气泡） */
+    --bg3: #e4e7ec;         /* 三级背景 */
+
+    /* ===== 文字色 ===== */
+    --ink: #1a1d23;         /* 主文字 */
+    --muted: #4b5563;       /* 次要文字（加深，避免泛白） */
+    --muted-strong: #374151; /* 次要文字加强（用于标签/计数等需可读的内容） */
+    --muted-bg: #f0f2f5;    /* muted 背景色 */
+
+    /* ===== 边框/分割线 ===== */
+    --rule: #d1d5db;        /* 标准分割线 */
+
+    /* ===== 强调色 ===== */
+    --accent: #0d9488;      /* 主强调色（青色 teal） */
+    --accent2: #6366f1;     /* AI 元素色（靛蓝 indigo） */
+    --accent-dim: rgba(13, 148, 136, 0.08);
+    --accent2-dim: rgba(99, 102, 241, 0.08);
+
+    /* ===== 语义色 ===== */
+    --warn: #f59e0b;        /* 警告（中优先级/API测试中） */
+    --warn-dim: rgba(245, 158, 11, 0.08);
+    --danger: #ef4444;      /* 危险（高优先级/API失败） */
+    --danger-dim: rgba(239, 68, 68, 0.08);
+    --success: #10b981;     /* 成功（低优先级/API成功） */
+    --success-dim: rgba(16, 185, 129, 0.08);
+
+    /* ===== 悬停色 ===== */
+    --hover-task: #e0f2f1;  /* 任务项悬停背景（浅青） */
+    --hover-task-border: rgba(13, 148, 136, 0.5);
+    --hover-task-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+    /* ===== 字体 ===== */
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+
+    /* ===== 圆角 ===== */
+    --radius: 10px;         /* 标准圆角 */
+    --radius-sm: 6px;       /* 小圆角 */
+    --radius-xs: 4px;       /* badge 圆角 */
+
+    /* ===== shadcn/ui 兼容映射 ===== */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: #ffffff;
+    --card-foreground: var(--ink);
+    --popover: #ffffff;
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: #ffffff;
+    --secondary: var(--accent2);
+    --secondary-foreground: #ffffff;
+    --muted-foreground: var(--muted);
+    --muted-bg: var(--muted-bg);
+    --accent-foreground: var(--ink);
+    --destructive: var(--danger);
+    --destructive-foreground: #ffffff;
+    --warning: var(--warn);
+    --warning-foreground: #ffffff;
+    --success: var(--success);
+    --success-foreground: #ffffff;
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--accent);
+
+    /* 侧边栏不再使用深色，方案B 左侧面板用 --bg2 */
+    --sidebar: var(--bg2);
+    --sidebar-foreground: var(--ink);
+    --sidebar-accent: var(--accent-dim);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--rule);
+  }
+
+  .dark {
+    --bg: #14161a;
+    --bg2: #1c1f24;
+    --bg3: #25282e;
+    --ink: #e6e8eb;
+    --muted: #9aa1ac;
+    --muted-strong: #c4cad3;
+    --muted-bg: #1c1f24;
+    --rule: #2c3036;
+    --accent: #14b8a6;
+    --accent2: #818cf8;
+    --accent-dim: rgba(20, 184, 166, 0.08);
+    --accent2-dim: rgba(129, 140, 248, 0.08);
+    --warn: #fbbf24;
+    --warn-dim: rgba(251, 191, 36, 0.08);
+    --danger: #f87171;
+    --danger-dim: rgba(248, 113, 113, 0.08);
+    --success: #34d399;
+    --success-dim: rgba(52, 211, 153, 0.08);
+    --hover-task: rgba(20, 184, 166, 0.16);
+    --hover-task-border: rgba(20, 184, 166, 0.55);
+    --hover-task-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--bg2);
+    --card-foreground: var(--ink);
+    --popover: var(--bg2);
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: #04201d;
+    --secondary: var(--accent2);
+    --secondary-foreground: #1e1b4b;
+    --muted-foreground: var(--muted);
+    --muted-bg: var(--muted-bg);
+    --accent-foreground: var(--ink);
+    --destructive: var(--danger);
+    --destructive-foreground: #1a0606;
+    --warning: var(--warn);
+    --warning-foreground: #1a1206;
+    --success: var(--success);
+    --success-foreground: #04210f;
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--accent);
+    --sidebar: var(--bg2);
+    --sidebar-foreground: var(--ink);
+    --sidebar-accent: var(--accent-dim);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--rule);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; /* 桌面应用禁止 body 滚动 */
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rule);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+}
+
+@layer utilities {
+  /* 通用动画工具类已迁移至 tailwind.config.js，避免与 index.css 重复定义 */
+
+  /* 尊重 prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* 等宽字体工具类 */
+  .font-mono-app {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* ===== 极简任务 UI（simplified-task-ui.html） ===== */
+  .fab {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.35;
+    transform: scale(0.85);
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.35);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fab:hover,
+  aside[aria-label="任务面板"]:hover .fab {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(13, 148, 136, 0.45);
+  }
+  .fab:active {
+    transform: scale(0.92);
+  }
+
+  .task-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    overflow: hidden;
+    border: 1.5px dashed var(--rule);
+    border-radius: 10px;
+    background: var(--card);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .task-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    transition: width 0.2s;
+  }
+  .task-card.high::before { background: var(--danger); }
+  .task-card.medium::before { background: var(--warn); }
+  .task-card.low::before { background: var(--success); }
+  .task-card:hover {
+    background: var(--hover-task);
+    border-style: solid;
+    border-color: var(--hover-task-border);
+    box-shadow: var(--hover-task-shadow);
+    transform: translateY(-3px);
+  }
+  .task-card:hover::before { width: 6px; }
+  .task-card:active { transform: scale(0.985); }
+  .task-card.selected {
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .task-card.completed .task-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .strike-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .task-card.completed .strike-line {
+    animation: strike-sweep 0.5s ease forwards;
+  }
+  @keyframes strike-sweep {
+    0% { transform: scaleX(0); opacity: 0; }
+    30% { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  .task-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 2px solid var(--rule);
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .task-checkbox svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+  }
+  .task-checkbox.checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .task-checkbox.checked svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .task-checkbox:not(:disabled):hover { border-color: var(--accent); }
+
+  .task-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 0.3s;
+  }
+  .task-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .task-priority-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+  }
+  .task-priority-tag.high { background: var(--danger-dim); color: var(--danger); }
+  .task-priority-tag.medium { background: var(--warn-dim); color: var(--warn); }
+  .task-priority-tag.low { background: var(--success-dim); color: var(--success); }
+
+  .task-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: all 0.15s;
+  }
+  .task-card:hover .task-action-btn { opacity: 1; }
+  .task-action-btn:hover { background: var(--bg3); }
+}

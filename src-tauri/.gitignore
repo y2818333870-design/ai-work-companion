@@ -1,0 +1,6 @@
+# Tauri
+/target/
+/gen/schemas/
+
+# Cargo lock（库项目不提交，应用项目可提交）
+Cargo.lock
